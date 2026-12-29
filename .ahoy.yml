@@ -124,9 +124,11 @@ commands:
       echo "OK, probably a wise choice..."
 
   ship-shape:
-    usage: Run site validation scripts locally
+    usage: Run site validation scripts locally. Pass --include-db to also validate the database.
     cmd: |
-      docker compose exec -T cli shipshape run -f /app/vendor/govcms/scaffold-tooling/shipshape.yml --exclude-db --error-code . "$@"
+      exclude_db="--exclude-db"
+      [ "$1" = "--include-db" ] && exclude_db="" && shift
+      docker compose exec -T cli shipshape run -f /app/vendor/govcms/scaffold-tooling/shipshape.yml $exclude_db --error-code . "$@"
 
   debug:
     usage: Enable debug configuration.
@@ -154,5 +156,5 @@ commands:
       - 'custom/ahoy.yml'
 
   init:
-    usage: Initialise codebase with project name, type (saas|paas|saasplus) and version (8|9)
+    usage: Initialise codebase with project name, type (saas|paas|saasplus) and version (10|11)
     cmd: scripts/scaffold-init.sh -n $1 -t $2 -v $3

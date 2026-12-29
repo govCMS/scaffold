@@ -6,8 +6,7 @@
     "repositories": [
         { "type": "path", "url": "custom/composer" },
         { "type": "composer", "url": "https://packages.drupal.org/8" },
-        { "type": "composer", "url": "https://asset-packagist.org" },
-        { "type": "vcs", "url": "git@github.com:govcms/govcms.git" }
+        { "type": "composer", "url": "https://asset-packagist.org" }
     ],
     "require": {
         "php": "^8.3",
@@ -35,6 +34,7 @@
             "php-http/discovery": true,
             "simplesamlphp/composer-module-installer": false,
             "simplesamlphp/composer-xmlprovider-installer": false,
+            "symfony/runtime": true,
             "tbachert/spi": true
         }
     },
@@ -92,6 +92,15 @@
         "drupal-scaffold": {
             "locations": {
                 "web-root": "web/"
+            },
+            "file-mapping": {
+                "[project-root]/recipes/README.txt": false,
+                "[web-root]/INSTALL.txt": false,
+                "[web-root]/modules/README.txt": false,
+                "[web-root]/profiles/README.txt": false,
+                "[web-root]/robots.txt": false,
+                "[web-root]/sites/README.txt": false,
+                "[web-root]/themes/README.txt": false
             }
         }
     }
